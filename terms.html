@@ -125,6 +125,37 @@ main {
 </style>
 </head>
 <body>
+<div class="snow-background" id="snow"></div>
+
+<script>
+(function () {
+  const snow = document.getElementById("snow");
+
+  if (!snow || window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
+
+  const count = window.innerWidth < 600 ? 35 : 65;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement("div");
+    flake.className = "snowflake";
+
+    const size = Math.random() * 4 + 2;
+    const duration = Math.random() * 12 + 8;
+
+    flake.style.width = size + "px";
+    flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.opacity = Math.random() * 0.55 + 0.2;
+    flake.style.animationDuration = duration + "s";
+    flake.style.animationDelay =
+      -(Math.random() * duration) + "s";
+
+    snow.appendChild(flake);
+  }
+})();
+</script>
 <main>
 <p><a href="index.html">← Назад к документам</a></p>
 <h1>Пользовательское соглашение Vaule VPN</h1>
